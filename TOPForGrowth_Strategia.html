@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOPForGrowth — Strategia di visibilità</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Lora:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F5F3EF;
+    --ink:#15140F;
+    --ink-2:#2C2A25;
+    --ink-soft:#6E6A62;
+    --coral:#FB5A45;
+    --coral-2:#F8836F;
+    --coral-ink:#DC4632;
+    --panel:#FFFFFF;
+    --panel-2:#ECE8E1;
+    --line:#E0DBD2;
+    --display:'Archivo','Arial Black',sans-serif;
+    --serif:'Lora',Georgia,'Times New Roman',serif;
+    --body:'Inter',system-ui,-apple-system,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg); color:var(--ink); font-family:var(--body); -webkit-font-smoothing:antialiased; line-height:1.5;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 40px;}
+
+  .hero{position:relative; overflow:hidden; padding:120px 0 96px;}
+  .hero .sphere{position:absolute; right:-130px; top:-60px; width:420px; height:420px; border-radius:50%;
+    background:radial-gradient(circle at 42% 60%, rgba(251,90,69,.9) 0%, rgba(251,92,71,.5) 24%, rgba(249,110,90,.2) 46%, rgba(250,140,120,.06) 64%, rgba(255,255,255,0) 75%);}
+  .hero .sphere::after{content:''; position:absolute; inset:0; border-radius:50%;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
+    background-size:42% 42%; mix-blend-mode:multiply; opacity:.5;
+    -webkit-mask:radial-gradient(circle at 42% 60%, #000 0%, #000 30%, transparent 70%); mask:radial-gradient(circle at 42% 60%, #000 0%, #000 30%, transparent 70%);}
+  .hero h1{font-family:var(--display); font-weight:800; font-size:68px; line-height:.98; letter-spacing:-.025em; max-width:620px; position:relative;}
+  .hero .sub{font-family:var(--serif); font-weight:500; font-size:24px; color:var(--ink-2); max-width:560px; margin-top:28px; position:relative; line-height:1.4;}
+  .hero .org{margin-top:48px; position:relative; font-weight:600; font-size:14px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-soft);}
+  .hero .rule{width:60px; height:5px; background:var(--coral); border-radius:3px; margin-bottom:18px; position:relative;}
+
+  .block{padding:74px 0; border-top:1px solid var(--line);}
+  .eyebrow{display:flex; align-items:center; gap:14px; font-weight:600; font-size:13px; letter-spacing:.26em; text-transform:uppercase; color:var(--coral-ink); margin-bottom:22px;}
+  .eyebrow .n{font-family:var(--display); font-weight:800; font-size:13px; color:var(--coral); border:1.5px solid var(--coral); border-radius:50%; width:26px; height:26px; display:grid; place-items:center; letter-spacing:0;}
+  .block h2{font-family:var(--display); font-weight:800; font-size:38px; line-height:1.04; letter-spacing:-.02em; margin-bottom:26px;}
+  .lead{font-family:var(--serif); font-weight:600; font-size:26px; line-height:1.28; margin-bottom:22px;}
+  p.txt{font-size:17px; color:var(--ink-2); line-height:1.62; margin-bottom:16px; max-width:760px;}
+  p.txt b{color:var(--ink); font-weight:600;}
+  .pull{font-family:var(--serif); font-style:italic; font-weight:500; font-size:22px; color:var(--ink); border-left:4px solid var(--coral); padding:6px 0 6px 24px; margin:26px 0; max-width:760px; line-height:1.4;}
+
+  .callout{background:var(--panel-2); border-radius:12px; padding:30px 34px; margin-bottom:30px; max-width:820px;}
+  .callout .lab{font-weight:600; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:12px;}
+  .callout p{font-size:18px; color:var(--ink-2); line-height:1.55;}
+
+  .assets{display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px; margin-top:8px;}
+  .asset{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:26px 24px;}
+  .asset .ic{font-size:22px; margin-bottom:14px;}
+  .asset h3{font-family:var(--display); font-weight:700; font-size:18px; margin-bottom:10px; letter-spacing:-.01em;}
+  .asset p{font-size:14.5px; color:var(--ink-soft); line-height:1.5;}
+  .q-strip{margin-top:24px; background:#FBE7E2; border:1px solid #F3D2C9; border-radius:12px; padding:26px 30px; max-width:860px;}
+  .q-strip b{font-family:var(--serif); font-weight:600; font-size:21px; display:block; margin-bottom:8px; color:var(--coral-ink);}
+  .q-strip span{font-size:15.5px; color:var(--ink-2); line-height:1.5;}
+
+  .levels{display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px; margin-top:10px;}
+  .lvl{border-radius:14px; padding:28px 26px; color:var(--ink);}
+  .lvl:nth-child(1){background:#FBE7E2;}
+  .lvl:nth-child(2){background:#F8C9BF;}
+  .lvl:nth-child(3){background:#F4A492;}
+  .lvl .tag{font-family:var(--display); font-weight:800; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--coral-ink); margin-bottom:8px;}
+  .lvl h3{font-family:var(--display); font-weight:800; font-size:23px; margin-bottom:14px; letter-spacing:-.01em;}
+  .lvl .meta{font-size:14px; color:var(--ink-2); line-height:1.95;}
+
+  .legend{display:flex; flex-wrap:wrap; gap:18px 26px; margin:0 0 28px; background:var(--panel-2); border-radius:10px; padding:16px 22px; font-size:13.5px; color:var(--ink-2);}
+  .legend span b{font-weight:600; color:var(--ink);}
+  .chan{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:24px 26px; margin-bottom:16px;}
+  .chan h3{font-family:var(--display); font-weight:700; font-size:21px; letter-spacing:-.01em; margin-bottom:6px;}
+  .chan .desc{font-size:15px; color:var(--ink-soft); line-height:1.5; margin-bottom:16px; max-width:780px;}
+  .params{display:grid; grid-template-columns:1fr 1fr; gap:10px 28px;}
+  .param{display:flex; gap:10px; font-size:14px; line-height:1.4; align-items:flex-start;}
+  .param .pic{font-size:15px; width:20px; flex-shrink:0; text-align:center;}
+  .param .pl{color:var(--ink-soft);}
+  .param .pl b{color:var(--ink); font-weight:600;}
+  .lvl-band{display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--coral-ink); margin-bottom:18px;}
+  .lvl-band .dot{width:9px; height:9px; border-radius:50%; background:var(--coral);}
+
+  .roles{display:flex; flex-direction:column; gap:16px;}
+  .role{display:grid; grid-template-columns:200px 1fr; gap:24px; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:24px 26px; align-items:start;}
+  .role .who{font-family:var(--display); font-weight:700; font-size:19px; letter-spacing:-.01em; color:var(--coral-ink);}
+  .role .what{font-size:15.5px; color:var(--ink-2); line-height:1.55;}
+  .role .what b{color:var(--ink); font-weight:600;}
+  .role-tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;}
+  .role-tags span{background:var(--panel-2); border-radius:999px; padding:5px 13px; font-size:13px; color:var(--ink-2); font-weight:500;}
+
+  .steps{display:grid; grid-template-columns:1fr 1fr 1fr; gap:18px; margin:24px 0;}
+  .step{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:24px 22px;}
+  .step .num{font-family:var(--display); font-weight:800; font-size:30px; color:var(--coral); line-height:1; margin-bottom:12px;}
+  .step h3{font-family:var(--display); font-weight:700; font-size:16px; margin-bottom:10px;}
+  .step p{font-size:14px; color:var(--ink-soft); line-height:1.5;}
+  .ladder{background:var(--panel-2); border-radius:12px; padding:24px 28px; margin-top:8px;}
+  .ladder .lab{font-weight:600; font-size:13px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:14px;}
+  .rungs{display:flex; flex-wrap:wrap; align-items:center; gap:10px; font-size:14.5px;}
+  .rung{background:#fff; border:1px solid var(--line); border-radius:999px; padding:7px 15px;}
+  .rung b{color:var(--coral-ink);}
+  .arrow{color:var(--coral); font-weight:800;}
+
+  .fin-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:22px;}
+  .fin-c{border-left:4px solid var(--coral); padding:4px 0 4px 20px;}
+  .fin-c b{font-family:var(--display); font-weight:700; font-size:17px; display:block; margin-bottom:7px;}
+  .fin-c p{font-size:15px; color:var(--ink-2); line-height:1.5;}
+  .fin-key{background:var(--panel-2); border-left:4px solid var(--coral); border-radius:12px; padding:26px 30px; max-width:860px;}
+  .fin-key b{color:var(--coral-ink); font-weight:600;}
+  .fin-key p{font-size:16.5px; line-height:1.55; color:var(--ink-2);}
+
+  .out{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:28px;}
+  .out-c{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:24px 26px;}
+  .out-c h3{font-family:var(--display); font-weight:700; font-size:17px; margin-bottom:9px; letter-spacing:-.01em;}
+  .out-c p{font-size:15px; color:var(--ink-soft); line-height:1.5;}
+  .first-step{background:#FBE7E2; border:1px solid #F3D2C9; border-radius:14px; padding:32px 36px;}
+  .first-step .lab{font-weight:600; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--coral-ink); margin-bottom:12px;}
+  .first-step p{font-family:var(--serif); font-weight:600; font-size:23px; line-height:1.32; color:var(--ink);}
+
+  .foot{padding:60px 0 80px; border-top:1px solid var(--line); text-align:center;}
+  .foot .big{font-family:var(--display); font-weight:800; font-size:46px; letter-spacing:-.02em; margin-bottom:18px;}
+  .foot .org{font-family:var(--serif); font-size:18px; color:var(--ink-2);}
+  .foot .nm{font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-soft); margin-top:6px;}
+
+  @media (max-width:880px){
+    .wrap{padding:0 24px;}
+    .hero{padding:80px 0 64px;}
+    .hero h1{font-size:46px;}
+    .hero .sphere{width:300px; height:300px; right:-120px;}
+    .block h2{font-size:30px;}
+    .assets,.levels,.steps,.fin-grid,.out{grid-template-columns:1fr;}
+    .params{grid-template-columns:1fr;}
+    .role{grid-template-columns:1fr; gap:12px;}
+    .foot .big{font-size:34px;}
+  }
+</style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="wrap">
+      <h1>Più visibilità<br>per TOPForGrowth</h1>
+      <div class="sub">Una proposta su come trasformare il valore che abbiamo già creato in una presenza riconosciuta, e su come farne beneficiare l'associazione e ogni socio.</div>
+      <div class="org"><div class="rule"></div></div>
+    </div>
+  </header>
+
+  <section class="block" style="border-top:none;"><div class="wrap">
+    <div class="eyebrow"><span class="n">1</span> Il mio approccio</div>
+    <h2>Non promuovere l'associazione.<br>Renderla un punto di riferimento.</h2>
+    <div class="callout">
+      <div class="lab">Il problema</div>
+      <p>Molte associazioni di esperti in Italia vivono lo stesso paradosso: tanti contenuti, tanta competenza, ma una percezione pubblica molto più piccola del valore reale dell'organizzazione. TOPForGrowth è esattamente così — dentro c'è moltissimo, fuori arriva solo un filo.</p>
+    </div>
+    <p class="txt">Per questo non penso a “promuovere l'associazione”, e nemmeno a “gestire i social”. Penso a una cosa diversa, e più ambiziosa:</p>
+    <div class="pull">Fare di TOPForGrowth una delle voci di riferimento sul futuro del lavoro, sull'intelligenza artificiale e sulla trasformazione delle piccole e medie imprese italiane.</div>
+    <p class="txt">È un altro gioco. Non chiediamo attenzione: diamo il tema della conversazione.</p>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="eyebrow"><span class="n">2</span> Quello che abbiamo già</div>
+    <h2>Non partiamo da zero. Partiamo da molto.</h2>
+    <p class="txt">Prima di costruire qualcosa di nuovo, mettiamo in fila ciò che abbiamo. È più di quanto sembri.</p>
+    <div class="assets">
+      <div class="asset"><div class="ic">📚</div><h3>Materiali e metodo</h3><p>Il TOP Framework, i Giovedì, gli incontri con gli autori, i quaderni, le analisi, le registrazioni e la libreria di materiali.</p></div>
+      <div class="asset"><div class="ic">👥</div><h3>Persone ed esperienza</h3><p>Oltre cento soci con profili diversi — tecnici, formatori, coach, consulenti, imprenditori — ognuno con la propria esperienza e i propri casi.</p></div>
+      <div class="asset"><div class="ic">🔗</div><h3>Contatti e relazioni</h3><p>I contatti di associazioni e partner, gli accessi a diverse sedi e platee, e le relazioni personali di ogni socio.</p></div>
+    </div>
+    <div class="q-strip">
+      <b>Ma quanti contatti e accessi abbiamo davvero?</b>
+      <span>Probabilmente questa mappa non l'ha ancora messa insieme nessuno. È la nostra prima risorsa inutilizzata, ed è lì, sotto i nostri occhi.</span>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="eyebrow"><span class="n">3</span> I canali, su tre livelli</div>
+    <h2>Non tutto subito. A livelli.</h2>
+    <p class="txt">I canali si distinguono per quanto è facile entrarci. Partiamo dai più semplici e saliamo, man mano che cresciamo.</p>
+    <div class="levels">
+      <div class="lvl"><div class="tag">Livello 1</div><h3>Si parte subito</h3><div class="meta">⚙ Difficoltà bassa<br>⏱ Poco tempo<br>📈 Resa che cresce nel tempo</div></div>
+      <div class="lvl"><div class="tag">Livello 2</div><h3>Serve preparazione</h3><div class="meta">⚙ Difficoltà media<br>⏱ Tempo moderato<br>📈 Resa più alta</div></div>
+      <div class="lvl"><div class="tag">Livello 3</div><h3>A lungo termine</h3><div class="meta">⚙ Difficoltà alta<br>⏱ Molto tempo<br>📈 Resa massima</div></div>
+    </div>
+  </div></section>
+
+  <section class="block" style="padding-bottom:30px;"><div class="wrap">
+    <div class="eyebrow"><span class="n">4</span> I canali nel dettaglio</div>
+    <h2>Livello 1 — si parte subito</h2>
+    <div class="legend">
+      <span>⚙ <b>difficoltà</b></span><span>⏱ <b>tempo</b></span><span>📈 <b>resa</b></span><span>✎ <b>cosa pubblicare</b></span><span>🔗 <b>tramite chi entrare</b></span>
+    </div>
+
+    <div class="chan">
+      <h3>LinkedIn — le voci dei leader</h3>
+      <div class="desc">Non la pagina dell'associazione, ma le persone: Carlo, Vittorio e altri cinque o sei profili.</div>
+      <div class="params">
+        <div class="param"><span class="pic">⚙</span><span class="pl"><b>Bassa</b></span></div>
+        <div class="param"><span class="pic">⏱</span><span class="pl"><b>2–3 ore a settimana</b> a persona</span></div>
+        <div class="param"><span class="pic">📈</span><span class="pl"><b>Media, in crescita</b></span></div>
+        <div class="param"><span class="pic">✎</span><span class="pl">Opinioni personali, errori di trasformazione, casi di aziende, commenti alle notizie</span></div>
+        <div class="param"><span class="pic">🔗</span><span class="pl">I soci stessi, con un coordinamento editoriale</span></div>
+      </div>
+    </div>
+
+    <div class="chan">
+      <h3>Le rubriche che già esistono</h3>
+      <div class="desc">Trasformare i Giovedì e gli incontri con gli autori in un flusso regolare di post, clip e citazioni.</div>
+      <div class="params">
+        <div class="param"><span class="pic">⚙</span><span class="pl"><b>Bassa</b></span></div>
+        <div class="param"><span class="pic">⏱</span><span class="pl"><b>3–4 ore a settimana</b></span></div>
+        <div class="param"><span class="pic">📈</span><span class="pl"><b>Media</b></span></div>
+        <div class="param"><span class="pic">✎</span><span class="pl">Webinar e interviste già fatti, riconfezionati in formati brevi</span></div>
+        <div class="param"><span class="pic">🔗</span><span class="pl">Materiali interni, una persona dedicata al confezionamento</span></div>
+      </div>
+    </div>
+
+    <div class="chan">
+      <h3>Gruppo chiuso di dirigenti (WhatsApp)</h3>
+      <div class="desc">All'inizio i nostri soci, poi anche l'esterno. Formato leggero, tra ironia e utilità.</div>
+      <div class="params">
+        <div class="param"><span class="pic">⚙</span><span class="pl"><b>Bassa</b> all'avvio, media nella gestione</span></div>
+        <div class="param"><span class="pic">⏱</span><span class="pl"><b>circa 2 ore a settimana</b></span></div>
+        <div class="param"><span class="pic">📈</span><span class="pl"><b>Alta</b> per fidelizzare, media per portata</span></div>
+        <div class="param"><span class="pic">✎</span><span class="pl">Un caso, un'idea e una domanda a settimana</span></div>
+        <div class="param"><span class="pic">🔗</span><span class="pl">Si parte dai soci dell'associazione</span></div>
+      </div>
+    </div>
+
+    <div class="chan">
+      <h3>Ospiti nei podcast degli altri</h3>
+      <div class="desc">Non un podcast nostro, ma i nostri esperti come ospiti nei podcast italiani già seguiti.</div>
+      <div class="params">
+        <div class="param"><span class="pic">⚙</span><span class="pl"><b>Bassa–media</b></span></div>
+        <div class="param"><span class="pic">⏱</span><span class="pl"><b>1–2 puntate al mese</b>, 2–4 ore a puntata</span></div>
+        <div class="param"><span class="pic">📈</span><span class="pl"><b>Alta</b> — pubblico già affezionato</span></div>
+        <div class="param"><span class="pic">✎</span><span class="pl">Il tema dell'esperto, dentro la cornice di TOPForGrowth</span></div>
+        <div class="param"><span class="pic">🔗</span><span class="pl">Lista di podcast (HR, innovazione, impresa) e contatti dei soci</span></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="block" style="padding-top:30px;"><div class="wrap">
+    <div class="lvl-band"><span class="dot"></span>Livello 2 — serve preparazione</div>
+    <h2 style="font-size:30px;">I canali che richiedono un po' di rincorsa</h2>
+
+    <div class="chan" style="margin-top:24px;">
+      <h3>Canale di interviste su YouTube + newsletter</h3>
+      <div class="desc">Nasce dai Giovedì e dagli incontri con gli autori, non da zero.</div>
+      <div class="params">
+        <div class="param"><span class="pic">⚙</span><span class="pl"><b>Media</b></span></div>
+        <div class="param"><span class="pic">⏱</span><span class="pl"><b>1–2 interviste al mese</b>, 5–8 ore a puntata; newsletter 2 ore</span></div>
+        <div class="param"><span class="pic">📈</span><span class="pl"><b>Media→alta</b>, costruisce un archivio che resta</span></div>
+        <div class="param"><span class="pic">✎</span><span class="pl">Interviste a esperti e ospiti, più un digest periodico</span></div>
+        <div class="param"><span class="pic">🔗</span><span class="pl">Ospiti dalla rete dei soci, più un montatore (socio o voce di bilancio del bando)</span></div>
+      </div>
+    </div>
+
+    <div class="chan">
+      <h3>Interventi sui palchi degli altri</h3>
+      <div class="desc">Confindustria territoriale, Camere di Commercio, associazioni HR, Innovation Training Summit, università.</div>
+      <div class="params">
+        <div class="param"><span class="pic">⚙</span><span class="pl"><b>Media</b></span></div>
+        <div class="param"><span class="pic">⏱</span><span class="pl"><b>1–2 interventi al mese</b>, 4–8 ore di preparazione</span></div>
+        <div class="param"><span class="pic">📈</span><span class="pl"><b>Alta</b> — status di esperto e contatto caldo</span></div>
+        <div class="param"><span class="pic">✎</span><span class="pl">Il TOP Framework come “chiave”, dentro il tema del relatore</span></div>
+        <div class="param"><span class="pic">🔗</span><span class="pl">Le porte dei soci — qui entra in gioco il motore del blocco 6</span></div>
+      </div>
+    </div>
+
+    <div class="chan">
+      <h3>Rubriche d'autore sulla stampa di settore</h3>
+      <div class="desc">Non “hanno scritto di noi”, ma articoli firmati dai soci.</div>
+      <div class="params">
+        <div class="param"><span class="pic">⚙</span><span class="pl"><b>Media</b></span></div>
+        <div class="param"><span class="pic">⏱</span><span class="pl"><b>1 articolo al mese</b>, 3–5 ore ciascuno</span></div>
+        <div class="param"><span class="pic">📈</span><span class="pl"><b>Media→alta</b> — autorevolezza e reperibilità online</span></div>
+        <div class="param"><span class="pic">✎</span><span class="pl">Opinioni, analisi di casi, metodo</span></div>
+        <div class="param"><span class="pic">🔗</span><span class="pl">Testate di settore, proposta tramite i contatti dei soci</span></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="block" style="padding-top:30px;"><div class="wrap">
+    <div class="lvl-band"><span class="dot"></span>Livello 3 — a lungo termine</div>
+    <h2 style="font-size:30px;">I canali che richiedono nome e risorse</h2>
+
+    <div class="chan" style="margin-top:24px;">
+      <h3>Rapporto annuale (AI Readiness Report)</h3>
+      <div class="desc">Come le aziende italiane adottano l'AI: barriere, competenze, preparazione.</div>
+      <div class="params">
+        <div class="param"><span class="pic">⚙</span><span class="pl"><b>Alta</b></span></div>
+        <div class="param"><span class="pic">⏱</span><span class="pl"><b>1 volta l'anno</b>, progetto di 2–3 mesi</span></div>
+        <div class="param"><span class="pic">📈</span><span class="pl"><b>Molto alta</b> — dati nostri = calamita per i media</span></div>
+        <div class="param"><span class="pic">✎</span><span class="pl">Indagine sulle aziende, conclusioni, classifica</span></div>
+        <div class="param"><span class="pic">🔗</span><span class="pl">Un'università partner e i soci per la raccolta; risorse o un bando</span></div>
+      </div>
+    </div>
+
+    <div class="chan">
+      <h3>I grandi palchi</h3>
+      <div class="desc">WMF, AI Week ed eventi simili.</div>
+      <div class="params">
+        <div class="param"><span class="pic">⚙</span><span class="pl"><b>Alta</b> o a pagamento</span></div>
+        <div class="param"><span class="pic">⏱</span><span class="pl"><b>1–2 eventi l'anno</b></span></div>
+        <div class="param"><span class="pic">📈</span><span class="pl"><b>Alta</b> — rilevanza nazionale</span></div>
+        <div class="param"><span class="pic">✎</span><span class="pl">Talk, panel, stand</span></div>
+        <div class="param"><span class="pic">🔗</span><span class="pl">Partnership di contenuto, oppure quando avremo già un nome; budget o bando</span></div>
+      </div>
+    </div>
+
+    <div class="chan">
+      <h3>Un premio nostro</h3>
+      <div class="desc">Un riconoscimento per l'AI a misura di persona nelle piccole imprese.</div>
+      <div class="params">
+        <div class="param"><span class="pic">⚙</span><span class="pl"><b>Alta</b></span></div>
+        <div class="param"><span class="pic">⏱</span><span class="pl"><b>1 volta l'anno</b>, 2–3 mesi di organizzazione</span></div>
+        <div class="param"><span class="pic">📈</span><span class="pl"><b>Alta</b> — ci fa sembrare più grandi; le candidature sono contatti e contenuti</span></div>
+        <div class="param"><span class="pic">✎</span><span class="pl">Il premio e i casi dei vincitori</span></div>
+        <div class="param"><span class="pic">🔗</span><span class="pl">Giuria fatta di soci e partner</span></div>
+      </div>
+    </div>
+
+    <div class="chan">
+      <h3>Una campagna annuale attorno a un'idea</h3>
+      <div class="desc">Il racconto del “canguro” come filo conduttore di tutto l'anno.</div>
+      <div class="params">
+        <div class="param"><span class="pic">⚙</span><span class="pl"><b>Alta</b></span></div>
+        <div class="param"><span class="pic">⏱</span><span class="pl"><b>Distribuito sull'anno</b></span></div>
+        <div class="param"><span class="pic">📈</span><span class="pl"><b>Alta</b> — si ricorda l'idea, non l'organizzazione</span></div>
+        <div class="param"><span class="pic">✎</span><span class="pl">Ricerche, eventi e interviste sotto un unico ombrello</span></div>
+        <div class="param"><span class="pic">🔗</span><span class="pl">Lega tutti i canali; serve coordinamento</span></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="eyebrow"><span class="n">5</span> Chi dà voce alla comunicazione</div>
+    <h2>Tre ruoli, un'unica voce.</h2>
+    <div class="roles">
+      <div class="role"><div class="who">Io</div><div class="what"><b>Curatrice e regista.</b> Tengo la linea editoriale, conduco il formato delle interviste e il gruppo dei dirigenti, coordino i soci e garantisco una voce coerente. Sono il volto della comunicazione.</div></div>
+      <div class="role"><div class="who">Carlo e i soci attivi</div><div class="what"><b>Portatori di autorevolezza e di metodo.</b> Il loro ruolo è la leadership di pensiero: post personali, interventi, opinioni di valore. Sono loro a dare peso.</div></div>
+      <div class="role"><div class="who">Tutti gli altri</div><div class="what"><b>Una risorsa da attivare.</b> Oggi sono fermi, ma ognuno può portare qualcosa di concreto:<div class="role-tags"><span>relatore su un palco</span><span>porta verso un'associazione</span><span>ospite in intervista</span><span>autore di un caso</span></div></div></div>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="eyebrow"><span class="n">6</span> Come coinvolgere gli altri</div>
+    <h2>Porti la tua porta, ed entri tu.</h2>
+    <p class="txt">Il punto non è chiedere ai soci di lavorare per l'associazione, ma offrire loro un modo per <b>trasformare i propri contatti nella propria visibilità.</b></p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Cosa fa il socio</h3><p>Porta un contatto o una sala, interviene, viene come ospite, propone un suo caso, fa circolare i contenuti.</p></div>
+      <div class="step"><div class="num">2</div><h3>Cosa ottiene</h3><p>La visibilità di un'associazione autorevole, la sua visibilità personale davanti a un pubblico nuovo, e un contenuto pubblico — video, articolo, post — con il suo nome.</p></div>
+      <div class="step"><div class="num">3</div><h3>Riconoscimento</h3><p>“Esperto del mese”, una vetrina degli autori, il contributo che si vede. Costa poco e crea una sana competizione a dare contenuti.</p></div>
+    </div>
+    <div class="ladder">
+      <div class="lab">Dal contributo leggero a quello che pesa</div>
+      <div class="rungs">
+        <span class="rung">Condividere → <b>portata</b></span><span class="arrow">›</span>
+        <span class="rung">Un caso o un articolo → <b>firma</b></span><span class="arrow">›</span>
+        <span class="rung">Ospite in intervista → <b>volto</b></span><span class="arrow">›</span>
+        <span class="rung">La propria porta → <b>ruolo da protagonista</b></span>
+      </div>
+    </div>
+    <p class="txt" style="margin-top:24px;">In sostanza: l'associazione dà al socio ciò che da solo non ha — il marchio, il metodo, l'occasione — e il socio dà all'associazione ciò che lei non ha: la sua porta e il suo pubblico. Uno scambio onesto, nei due sensi.</p>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="eyebrow"><span class="n">7</span> Finanziamento</div>
+    <h2>Dall'impatto sociale ai fondi.</h2>
+    <p class="txt">Il nostro impatto sociale non è solo una missione: è anche una leva per ottenere fondi.</p>
+    <div class="fin-grid">
+      <div class="fin-c"><b>Due livelli di fondi</b><p>Le fondazioni bancarie italiane (Cariplo, Compagnia di San Paolo) sono più rapide e semplici. I bandi europei (Erasmus+, Digital Europe) sono più grandi ma più lenti.</p></div>
+      <div class="fin-c"><b>Perché siamo un buon candidato</b><p>Come associazione che lavora su competenze digitali ed etica dell'AI, rientriamo in pieno nelle priorità dei finanziamenti.</p></div>
+      <div class="fin-c"><b>Il nostro vantaggio</b><p>Le sedi in Spagna e a Malta sono già un consorzio transnazionale: proprio la condizione che molti bandi europei richiedono.</p></div>
+      <div class="fin-c"><b>Come entrarci</b><p>Si parte come partner o con un piccolo progetto, con l'aiuto di chi scrive bandi di mestiere, per poi candidarsi da capofila.</p></div>
+    </div>
+    <div class="fin-key"><p>E soprattutto: in ogni progetto europeo la <b>comunicazione è una parte obbligatoria e finanziata a parte</b>, con un ruolo dedicato e un budget. In pratica, il bando può finanziare buona parte di tutto ciò che abbiamo descritto.</p></div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="eyebrow"><span class="n">8</span> Dove ci porta</div>
+    <h2>A cosa serve, alla fine, tutto questo.</h2>
+    <div class="out">
+      <div class="out-c"><h3>Una voce riconosciuta</h3><p>TOPForGrowth diventa un punto di riferimento su AI, leadership e trasformazione delle imprese italiane, non “un'associazione tra le tante”.</p></div>
+      <div class="out-c"><h3>Un circolo che si autoalimenta</h3><p>Ogni socio attivo cresce, l'iscrizione vale di più, arrivano nuove persone, nuove porte, più visibilità.</p></div>
+      <div class="out-c"><h3>Una base sostenibile</h3><p>Il finanziamento rende tutto questo solido, senza farlo dipendere solo dall'entusiasmo.</p></div>
+      <div class="out-c"><h3>Un modello replicabile</h3><p>Ciò che costruiamo in Italia si porta in Spagna e a Malta come uno schema già pronto.</p></div>
+    </div>
+    <div class="first-step">
+      <div class="lab">Il primo passo</div>
+      <p>Mettere insieme la mappa dei contatti e degli accessi che già abbiamo. Si comincia da una domanda semplice: chi, tra noi, ha già quali porte aperte?</p>
+    </div>
+  </div></section>
+
+  <div style="height:60px;"></div>
+
+</body>
+</html>
